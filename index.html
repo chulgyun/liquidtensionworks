@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Tension — Guitar Repair & Custom Atelier</title>
+  <meta name="description" content="Liquid Tension Works — Precision Guitar Repair & Custom Atelier. Your guitar, Reborn." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Work Sans (600 Italic), Fira Code, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Fira+Code:wght@300;400;500&family=Work+Sans:ital,wght@0,500;0,600;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-color: #0b0c0e;
+      --text-primary: #f2f3f5;
+      --text-secondary: #8c929c;
+      --accent-line: rgba(130, 170, 210, 0.35);
+      --accent-dot: #64b5f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+    }
+
+    /* 은은한 아틀리에 앰비언트 배경 그라데이션 */
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(
+        circle at 50% 45%,
+        rgba(32, 38, 48, 0.45) 0%,
+        rgba(11, 12, 14, 1) 70%
+      );
+      padding: 2rem;
+    }
+
+    .container-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    /* 표준 inline-block 컨테이너로 너비 수축(0px) 현상을 방지하고,
+       하위 요소의 오른쪽 끝 정렬 기준점을 확보 */
+    .brand-lockup {
+      display: inline-block;
+      text-align: right;
+    }
+
+    /* 1번째 줄: Liquid Tension (Work Sans SemiBold Italic, 즉시 표시) */
+    .brand-title {
+      display: block;
+      font-family: "Work Sans", sans-serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 7.5vw, 5.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      white-space: nowrap;
+      padding-right: 0.08em; /* 이탤릭 우측 끝 글자 클리핑 방지 */
+      opacity: 1;
+    }
+
+    /* 1줄과 2줄 사이의 미세한 기타 스트링(장력) 라인 */
+    .tension-line {
+      display: block;
+      width: 100%;
+      height: 1px;
+      margin: 0.5rem 0 0.55rem 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--accent-line) 45%,
+        rgba(130, 170, 210, 0.75) 100%
+      );
+      animation: tensionShimmer 4.5s ease-in-out infinite;
+    }
+
+    /* 2번째 줄: works (Fira Code, 1줄의 오른쪽 끝에 정렬, 즉시 표시) */
+    .brand-sub-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .brand-sub {
+      font-family: "Fira Code", monospace;
+      font-weight: 400;
+      font-size: clamp(1.05rem, 2.5vw, 1.55rem);
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      opacity: 1;
+    }
+
+    /* 작업실 가동 준비를 알리는 은은한 펄스 도트 */
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-dot);
+      box-shadow: 0 0 8px rgba(100, 181, 246, 0.7);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    /* 3번째 줄: Your guitar, Reborn (Cormorant Garamond 정체, 작고 절제된 톤) */
+    .tagline {
+      margin-top: clamp(2.2rem, 5vh, 3rem);
+      font-family: "Cormorant Garamond", serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      letter-spacing: 0.08em;
+      color: rgba(242, 243, 245, 0.55);
+      text-align: center;
+      opacity: 1;
+    }
+
+    @keyframes tensionShimmer {
+      0%, 100% {
+        opacity: 0.65;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.95);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container-main">
+    <div class="brand-lockup">
+      <h1 class="brand-title">Liquid Tension</h1>
+      <div class="tension-line" aria-hidden="true"></div>
+      <div class="brand-sub-wrapper">
+        <div class="brand-sub">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>works</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="tagline">Your guitar, Reborn</p>
+  </main>
+</body>
+</html>
